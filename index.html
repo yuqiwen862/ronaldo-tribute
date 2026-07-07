@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristiano Ronaldo — Hall of Legends</title>
+<meta name="description" content="A fan tribute to Cristiano Ronaldo's career, from Funchal to his final World Cup in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0a;
+  --panel:#161310;
+  --panel-2:#1d1913;
+  --brass:#c9a24b;
+  --brass-deep:#8a6d2f;
+  --brass-faint:rgba(201,162,75,.28);
+  --red:#9e1b2e;
+  --bone:#ece4d2;
+  --muted:#9b9180;
+  --line:rgba(236,228,210,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:'Archivo',sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.display{font-family:'Marcellus',serif;font-weight:400}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+a{color:var(--brass)}
+
+/* Hero */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;background:url('hero-rain.png') center 18%/cover no-repeat;animation:kenburns 14s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.55) 0%,rgba(13,12,10,.15) 40%,rgba(13,12,10,.92) 82%,var(--ink) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding-bottom:72px;text-align:center}
+.hero h1{font-size:clamp(44px,9vw,104px);letter-spacing:.06em;line-height:1.05;margin:18px 0 14px;color:var(--bone)}
+.hero .sub{color:var(--muted);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.rule{width:72px;height:1px;background:var(--brass);margin:26px auto 0;position:relative}
+.rule::before,.rule::after{content:'';position:absolute;top:-2.5px;width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+.rule::before{left:-12px}.rule::after{right:-12px}
+.scroll-hint{margin-top:34px;color:var(--muted);font-size:12px;letter-spacing:.28em;text-transform:uppercase;animation:pulse 2.6s ease infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* Section headers */
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-head h2{font-size:clamp(30px,4.6vw,46px);letter-spacing:.08em;margin-top:14px}
+
+/* Record */
+.hero-num{font-family:'Marcellus',serif;font-size:clamp(88px,16vw,168px);line-height:1;color:var(--brass);font-variant-numeric:tabular-nums;text-align:center}
+.hero-num-label{text-align:center;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-top:6px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.stat{background:var(--ink);padding:34px 22px;text-align:center}
+.stat b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:44px;color:var(--bone);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);letter-spacing:.06em;line-height:1.5;display:block;margin-top:8px}
+
+/* Timeline */
+.tl{position:relative;max-width:720px;margin:0 auto}
+.tl::before{content:'';position:absolute;left:19px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--brass-faint),var(--brass-faint))}
+.tl-item{position:relative;padding:0 0 44px 64px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:12px;top:6px;width:15px;height:15px;border:1px solid var(--brass);transform:rotate(45deg);background:var(--ink)}
+.tl-item.final .tl-dot{background:var(--red);border-color:var(--red)}
+.tl-year{font-family:'Marcellus',serif;font-size:26px;color:var(--brass);letter-spacing:.06em}
+.tl-item.final .tl-year{color:#d4536a}
+.tl-title{font-weight:600;font-size:15px;margin:2px 0 4px;letter-spacing:.02em}
+.tl-item p{color:var(--muted);font-size:14.5px;max-width:520px}
+
+/* Cabinet */
+.cabinet{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.plaque{background:var(--panel-2);border:1px solid var(--brass-faint);padding:8px;transition:transform .5s ease,border-color .5s ease}
+.plaque:hover{transform:translateY(-4px);border-color:var(--brass)}
+.plaque-in{border:1px solid var(--brass-faint);padding:26px 24px;height:100%}
+.plaque h3{font-family:'Marcellus',serif;font-weight:400;font-size:21px;letter-spacing:.1em;color:var(--brass);text-transform:uppercase}
+.plaque .era{font-size:12px;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin:4px 0 18px}
+.plaque ul{list-style:none}
+.plaque li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dotted rgba(236,228,210,.14);font-size:14.5px}
+.plaque li:last-child{border-bottom:none}
+.plaque li em{font-style:normal;color:var(--bone)}
+.plaque li b{font-family:'Marcellus',serif;font-weight:400;color:var(--brass);white-space:nowrap}
+
+/* Gallery */
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px;align-items:start}
+.frame{background:var(--panel-2);border:1px solid var(--brass-faint);padding:14px}
+.frame img{width:100%;display:block;filter:saturate(.94)}
+.frame figcaption{padding:16px 6px 6px}
+.fig-no{font-family:'Marcellus',serif;color:var(--brass);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.frame figcaption p{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.6}
+
+/* Quote */
+.quote{max-width:760px;margin:0 auto;text-align:center;padding:64px 32px;border:1px solid var(--brass-faint);position:relative}
+.quote::before{content:'';position:absolute;inset:8px;border:1px solid rgba(201,162,75,.14);pointer-events:none}
+.quote blockquote{font-family:'Newsreader',serif;font-style:italic;font-size:clamp(21px,3vw,28px);line-height:1.6;color:var(--bone)}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-size:12.5px;color:var(--muted);letter-spacing:.24em;text-transform:uppercase}
+
+footer{padding:56px 24px 72px;text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:.06em}
+footer .rule{margin-bottom:32px}
+
+@media (max-width:640px){
+  section{padding:72px 0}
+  .stat b{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-img{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .scroll-hint{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-img" role="img" aria-label="Cristiano Ronaldo in the rain wearing Portugal's number 7 shirt"></div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow">The hall of legends &middot; Exhibit no. 7</p>
+    <h1 class="display">CRISTIANO RONALDO</h1>
+    <p class="sub">Funchal, 1985 &middot; Captain of Portugal &middot; Six World Cups</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="scroll-hint">Enter the gallery</p>
+  </div>
+</header>
+
+<section id="record">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Wing I &middot; The record</p>
+      <h2 class="display">Numbers carved in stone</h2>
+    </div>
+    <div class="reveal">
+      <div class="hero-num" data-count="146" aria-label="146 international goals">0</div>
+      <p class="hero-num-label">International goals &mdash; the most in men's football history</p>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat"><b data-count="6">0</b><span>World Cups scored in &mdash; the only player ever</span></div>
+      <div class="stat"><b data-count="27">0</b><span>World Cup appearances for Portugal</span></div>
+      <div class="stat"><b data-count="5">0</b><span>Ballon d'Or awards</span></div>
+      <div class="stat"><b data-count="5">0</b><span>Champions League titles</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="worldcups">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Wing II &middot; Six World Cups</p>
+      <h2 class="display">Twenty years on the greatest stage</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2006 &middot; Germany</div>
+        <div class="tl-title">The debut</div>
+        <p>A 21-year-old scores his first World Cup goal and drives Portugal to the semifinal &mdash; the deepest run he would ever make.</p>
+      </div>
+      <div class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2010 &middot; South Africa</div>
+        <div class="tl-title">The captain</div>
+        <p>Now wearing the armband, his tournament ends in the round of 16 &mdash; against Spain, an omen sixteen years early.</p>
+      </div>
+      <div class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2014 &middot; Brazil</div>
+        <div class="tl-title">The Ballon d'Or holder</div>
+        <p>He arrives as the world's best player, scores against Ghana, but Portugal exit at the group stage on goal difference.</p>
+      </div>
+      <div class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2018 &middot; Russia</div>
+        <div class="tl-title">The hat trick</div>
+        <p>At 33, a free kick past David de Gea seals a hat trick against Spain in a 3-3 classic &mdash; one of the great World Cup performances.</p>
+      </div>
+      <div class="tl-item reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2022 &middot; Qatar</div>
+        <div class="tl-title">The twilight</div>
+        <p>He becomes the first man to score in five World Cups, then leaves the pitch in tears after a quarterfinal upset by Morocco.</p>
+      </div>
+      <div class="tl-item final reveal"><span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-year">2026 &middot; North America</div>
+        <div class="tl-title">The farewell</div>
+        <p>Three goals at 41, including a knockout-stage penalty that makes him the oldest scorer in World Cup knockout history. On July 6 in Dallas, Spain win 1-0 in stoppage time, and the longest World Cup story ever told comes to its close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cabinet" id="cabinet">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Wing III &middot; The cabinet</p>
+      <h2 class="display">The trophies</h2>
+    </div>
+    <div class="plaques">
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>Portugal</h3><p class="era">2003 &mdash; 2026</p>
+        <ul>
+          <li><em>European Championship</em><b>2016</b></li>
+          <li><em>UEFA Nations League</em><b>&times;2</b></li>
+        </ul>
+      </div></div>
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>Manchester United</h3><p class="era">2003 &mdash; 09 &middot; 2021 &mdash; 22</p>
+        <ul>
+          <li><em>Premier League</em><b>&times;3</b></li>
+          <li><em>Champions League</em><b>2008</b></li>
+          <li><em>FA Cup &amp; League Cup</em><b>&times;3</b></li>
+          <li><em>Club World Cup</em><b>2008</b></li>
+        </ul>
+      </div></div>
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>Real Madrid</h3><p class="era">2009 &mdash; 2018</p>
+        <ul>
+          <li><em>Champions League</em><b>&times;4</b></li>
+          <li><em>La Liga</em><b>&times;2</b></li>
+          <li><em>Copa del Rey</em><b>&times;2</b></li>
+          <li><em>Club World Cup</em><b>&times;3</b></li>
+        </ul>
+      </div></div>
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>Juventus</h3><p class="era">2018 &mdash; 2021</p>
+        <ul>
+          <li><em>Serie A</em><b>&times;2</b></li>
+          <li><em>Coppa Italia</em><b>2021</b></li>
+          <li><em>Supercoppa Italiana</em><b>&times;2</b></li>
+        </ul>
+      </div></div>
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>Al-Nassr</h3><p class="era">2023 &mdash;</p>
+        <ul>
+          <li><em>Saudi Pro League</em><b>2026</b></li>
+        </ul>
+      </div></div>
+      <div class="plaque reveal"><div class="plaque-in">
+        <h3>The individual</h3><p class="era">A career apart</p>
+        <ul>
+          <li><em>Ballon d'Or</em><b>&times;5</b></li>
+          <li><em>European Golden Shoe</em><b>&times;4</b></li>
+          <li><em>The Best FIFA Player</em><b>&times;2</b></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Wing IV &middot; The gallery</p>
+      <h2 class="display">Portraits of a career</h2>
+    </div>
+    <div class="frames">
+      <figure class="frame reveal">
+        <img src="hero-rain.png" alt="Ronaldo standing in heavy rain in Portugal's red and green kit" loading="lazy">
+        <figcaption>
+          <span class="fig-no">Fig. I</span>
+          <p>Rain over the number 7. Two decades in Portugal red, in every condition the game could offer.</p>
+        </figcaption>
+      </figure>
+      <figure class="frame reveal">
+        <img src="eras.png" alt="Collage of Ronaldo across eras in Portugal and Real Madrid shirts" loading="lazy">
+        <figcaption>
+          <span class="fig-no">Fig. II</span>
+          <p>The eras. Manchester, Madrid, Turin, Riyadh &mdash; the shirt changed, the standard never did.</p>
+        </figcaption>
+      </figure>
+      <figure class="frame reveal">
+        <img src="farewell.png" alt="A young opponent embracing Ronaldo after Portugal's elimination" loading="lazy">
+        <figcaption>
+          <span class="fig-no">Fig. III</span>
+          <p>The embrace, July 6, 2026. The next generation consoles the man who raised the bar it now chases.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="lastword">
+  <div class="wrap">
+    <div class="quote reveal">
+      <blockquote>&ldquo;I gave it my all. I did my best, and I&rsquo;m leaving with a clear conscience.&rdquo;</blockquote>
+      <cite>After his final World Cup match &middot; Dallas, July 6, 2026</cite>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule" aria-hidden="true"></div>
+  <p>A fan tribute. Not affiliated with Cristiano Ronaldo, the Portuguese Football Federation, or FIFA.</p>
+</footer>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(el){
+  const target = parseInt(el.dataset.count, 10);
+  if (reduced){ el.textContent = target; return; }
+  const dur = target > 20 ? 2200 : 1400;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now - start) / dur, 1);
+    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.hasAttribute('data-count')) countUp(e.target);
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
